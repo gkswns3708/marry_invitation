@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>저희 결혼합니다</title>
+    <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.0/kakao.min.js" integrity="sha384-l+xbElFSnPZ2rOaPrU//2FF5B4LB8FiX5q4fXYTlvy74wRbh9n63NgudaOgT8nUc" crossorigin="anonymous"></script>
+    <style>
+        /* 간단한 스타일링 */
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            max-width: 420px; /* 모바일 화면 크기 제한 */
+            margin: 0 auto;
+            background-color: white;
+            padding-bottom: 50px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .hero-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .section {
+            padding: 40px 20px;
+        }
+        h1 { font-size: 24px; margin-bottom: 10px; color: #444; }
+        p { line-height: 1.8; color: #666; font-size: 16px; }
+        .names { font-weight: bold; font-size: 18px; margin: 20px 0; }
+        
+        /* 갤러리 그리드 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 10px;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* 카카오톡 공유 버튼 */
+        .kakao-btn {
+            background-color: #FEE500;
+            color: #000000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 80%;
+            margin-top: 20px;
+        }
+        .kakao-btn:hover { background-color: #fdd835; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="https://loremflickr.com/420/400/cat,wedding" alt="메인사진" class="hero-img">
+
+    <div class="section">
+        <h1>초대합니다</h1>
+        <p>
+            두 사람이 하나가 되는 날,<br>
+            귀한 발걸음으로 축복해 주시면<br>
+            더없는 기쁨으로 간직하겠습니다.
+        </p>
+        <div class="names">
+            신랑 <strong>라이언</strong> &hearts; 신부 <strong>춘식이</strong>
+        </div>
+        <p>2025년 5월 25일 토요일 오후 1시<br>카카오 웨딩홀</p>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee;">
+
+    <div class="section">
+        <h3>Gallery</h3>
+        <div class="gallery">
+            <img src="https://loremflickr.com/300/300/dog,cute" alt="사진1">
+            <img src="https://loremflickr.com/300/300/cat,love" alt="사진2">
+            <img src="https://loremflickr.com/300/300/rabbit" alt="사진3">
+            <img src="https://loremflickr.com/300/300/bear" alt="사진4">
+        </div>
+    </div>
+
+    <div class="section">
+        <button class="kakao-btn" onclick="shareKakao()">카카오톡으로 공유하기</button>
+    </div>
+</div>
+
+<script>
+    // 1. 카카오 SDK 초기화 (여기에 본인의 JavaScript 키를 넣어야 함)
+    // 지금은 예시이므로 실행 시 에러가 날 수 있습니다. 3단계에서 키를 발급받아 교체하세요.
+    Kakao.init('YOUR_JAVASCRIPT_KEY_HERE'); 
+
+    function shareKakao() {
+        Kakao.Share.sendDefault({
+            objectType: 'feed',
+            content: {
+                title: '라이언 & 춘식이 결혼합니다',
+                description: '2025년 5월 25일 카카오 웨딩홀. 부디 오셔서 축하해주세요.',
+                imageUrl:
+                    'https://loremflickr.com/420/400/cat,wedding', // 썸네일 이미지 (실제 호스팅된 이미지 URL 권장)
+                link: {
+                    // 배포 후 생성된 실제 URL을 넣어야 합니다.
+                    mobileWebUrl: window.location.href,
+                    webUrl: window.location.href,
+                },
+            },
+            buttons: [
+                {
+                    title: '청첩장 보기',
+                    link: {
+                        mobileWebUrl: window.location.href,
+                        webUrl: window.location.href,
+                    },
+                },
+            ],
+        });
+    }
+</script>
+
+</body>
+</html>
